@@ -4,7 +4,7 @@
     "attempts": 1,
     "prediction": 7,
     "confidence": 1.0,
-    "total_latency_ms": 21.872,
+    "total_latency_ms": 5.842,
     "error": null
   },
   "server_down": {
@@ -12,8 +12,8 @@
     "attempts": 2,
     "prediction": 7,
     "confidence": 1.0,
-    "local_compute_ms": 0.216,
-    "total_latency_ms": 619.232,
-    "error": "ConnectTimeout: HTTPConnectionPool(host='127.0.0.1', port=8999): Max retries exceeded with url: /infer (Caused by ConnectTimeoutError(<HTTPConnection(host='127.0.0.1', port=8999) at 0x1e0efa85f10>, 'Connection to 127.0.0.1 timed out. (connect timeout=0.3)'))"
+    "local_compute_ms": 0.169,
+    "total_latency_ms": 626.657,
+    "error": "ConnectTimeout: HTTPConnectionPool(host='127.0.0.1', port=8999): Max retries exceeded with url: /infer (Caused by ConnectTimeoutError(<HTTPConnection(host='127.0.0.1', port=8999) at 0x20f4a7fe210>, 'Connection to 127.0.0.1 timed out. (connect timeout=0.3)'))"
   }
 }

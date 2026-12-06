@@ -4,9 +4,9 @@
     "input_dtype": "<class 'numpy.float32'>",
     "output_dtype": "<class 'numpy.float32'>",
     "size_kb": 54.3203125,
-    "mean_ms": 0.008960999693954363,
-    "median_ms": 0.008899995009414852,
-    "p95_ms": 0.0092999980552122,
+    "mean_ms": 0.007848000095691532,
+    "median_ms": 0.007700000423938036,
+    "p95_ms": 0.008505005826009437,
     "accuracy_1000": 0.973,
     "correct_1000": 973
   },
@@ -15,9 +15,9 @@
     "input_dtype": "<class 'numpy.uint8'>",
     "output_dtype": "<class 'numpy.uint8'>",
     "size_kb": 54.6484375,
-    "mean_ms": 0.012409000337356701,
-    "median_ms": 0.010950003343168646,
-    "p95_ms": 0.020509996102191508,
+    "mean_ms": 0.01155799996922724,
+    "median_ms": 0.01060000795405358,
+    "p95_ms": 0.012220005010021849,
     "accuracy_1000": 0.974,
     "correct_1000": 974
   }

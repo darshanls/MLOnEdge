@@ -2,28 +2,28 @@
   {
     "concurrency": 1,
     "total_requests": 100,
-    "wall_time_sec": 0.49221350000880193,
-    "per_req_mean_ms": 4.920971998944879,
-    "per_req_median_ms": 4.738199997518677,
-    "per_req_p95_ms": 6.66875500101014,
-    "total_throughput_req_s": 203.16387095886594
+    "wall_time_sec": 0.4298282000090694,
+    "per_req_mean_ms": 4.297297000011895,
+    "per_req_median_ms": 3.9965999967535026,
+    "per_req_p95_ms": 5.796470004861475,
+    "total_throughput_req_s": 232.65109175686936
   },
   {
     "concurrency": 4,
     "total_requests": 100,
-    "wall_time_sec": 0.65342149999924,
-    "per_req_mean_ms": 20.077624000114156,
-    "per_req_median_ms": 19.915349999791943,
-    "per_req_p95_ms": 23.57778499062988,
-    "total_throughput_req_s": 153.04057182097054
+    "wall_time_sec": 0.5583340000011958,
+    "per_req_mean_ms": 16.917631000978872,
+    "per_req_median_ms": 16.976300001260825,
+    "per_req_p95_ms": 18.378109991317615,
+    "total_throughput_req_s": 179.1042637557194
   },
   {
     "concurrency": 8,
     "total_requests": 120,
-    "wall_time_sec": 0.9346212000091327,
-    "per_req_mean_ms": 44.94102583339554,
-    "per_req_median_ms": 44.00095000164583,
-    "per_req_p95_ms": 60.54129999902215,
-    "total_throughput_req_s": 128.39426282950507
+    "wall_time_sec": 0.758533999993233,
+    "per_req_mean_ms": 36.3894666673635,
+    "per_req_median_ms": 36.03234999172855,
+    "per_req_p95_ms": 46.560095003951574,
+    "total_throughput_req_s": 158.19989611681288
   }
 ]
