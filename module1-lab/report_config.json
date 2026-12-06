@@ -1,0 +1,39 @@
+{
+  "student_name": "[ENTER YOUR FULL NAME]",
+  "bits_id": "[ENTER YOUR BITS ID]",
+  "course_name": "AIML ZG535 / AML ZC421 — Machine Learning on Edge",
+  "assignment_title": "Lab Assignment 1: Module 1 — Foundations of Edge AI",
+  "task2_screenshots_dir": "screenshots/task2",
+  "task2_items": [
+    {
+      "id": "2.1",
+      "title": "Edge Impulse Data Acquisition — 4 Gesture Classes (20 Samples Each)",
+      "description": "Data acquisition view showing 20 collected accelerometer samples for each of the four classes: idle, up-down, left-right, and circle (80 samples total).",
+      "filename": "01_data_acquisition.png"
+    },
+    {
+      "id": "2.2",
+      "title": "Impulse Design & Spectral Analysis / Neural Network Training Output",
+      "description": "Impulse pipeline configuration (Spectral Features + NN Classifier) and training performance screen showing validation accuracy, loss, and confusion matrix.",
+      "filename": "02_nn_training.png"
+    },
+    {
+      "id": "2.3",
+      "title": "Downloaded .tflite Model Inspected in Netron App",
+      "description": "Netron graph visualization of the downloaded Edge Impulse quantized/float32 .tflite model showing layer topology, tensor shapes, and operator parameters.",
+      "filename": "03_netron_model.png"
+    },
+    {
+      "id": "2.4",
+      "title": "Cloud Testing & Live Classification in Edge Impulse Studio",
+      "description": "Cloud model testing / live classification results demonstrating gesture prediction accuracy and per-class confidence scores on test samples.",
+      "filename": "04_cloud_testing.png"
+    },
+    {
+      "id": "2.5",
+      "title": "Local Inference on Mobile Device (Deployment / WebAssembly)",
+      "description": "Mobile phone browser / Edge Impulse mobile client performing real-time offline gesture classification locally on-device with latency and class probabilities.",
+      "filename": "05_mobile_inference.png"
+    }
+  ]
+}

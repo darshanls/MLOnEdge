@@ -1,0 +1,14 @@
+tensorflow>=2.13.0
+fastapi
+uvicorn
+requests
+numpy
+psutil
+httpx
+matplotlib
+pandas
+seaborn
+pillow
+ipykernel
+nbformat
+nbconvert

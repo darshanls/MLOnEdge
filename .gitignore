@@ -1,0 +1,45 @@
+# Virtual environments
+edgeai_lab1/
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Jupyter & local runtime/tool caches
+.ipynb_checkpoints/
+.jupyter_data/
+.jupyter_config/
+.jupyter_runtime/
+.ipython/
+.keras/
+.mpl/
+.edge_pdf_profile/
+
+# Generated model artifacts, datasets, and intermediate files
+# (Uncomment *.tflite if you want to track converted edge models in git)
+module1-lab/mnist_model/
+*.keras
+*.h5
+*.tflite
+*.npy
+*.npz
+*.log
+module1-lab/Lab1_Report.html
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

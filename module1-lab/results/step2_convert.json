@@ -1,0 +1,7 @@
+{
+  "keras_size_kb": 622.6611328125,
+  "savedmodel_size_kb": 230.091796875,
+  "tflite_size_kb": 54.3203125,
+  "compression_vs_keras": 11.46276786998418,
+  "compression_vs_savedmodel": 4.235833453185675
+}

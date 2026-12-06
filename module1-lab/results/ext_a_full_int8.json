@@ -1,0 +1,24 @@
+{
+  "dynamic_range": {
+    "model_path": "model.tflite",
+    "input_dtype": "<class 'numpy.float32'>",
+    "output_dtype": "<class 'numpy.float32'>",
+    "size_kb": 54.3203125,
+    "mean_ms": 0.008960999693954363,
+    "median_ms": 0.008899995009414852,
+    "p95_ms": 0.0092999980552122,
+    "accuracy_1000": 0.973,
+    "correct_1000": 973
+  },
+  "full_int8": {
+    "model_path": "model_int8.tflite",
+    "input_dtype": "<class 'numpy.uint8'>",
+    "output_dtype": "<class 'numpy.uint8'>",
+    "size_kb": 54.6484375,
+    "mean_ms": 0.012409000337356701,
+    "median_ms": 0.010950003343168646,
+    "p95_ms": 0.020509996102191508,
+    "accuracy_1000": 0.974,
+    "correct_1000": 974
+  }
+}
