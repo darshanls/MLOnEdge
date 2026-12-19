@@ -33,8 +33,13 @@ def build_html():
 
     student_name = html.escape(cfg["student_name"])
     bits_id = html.escape(cfg["bits_id"])
+    email = html.escape(cfg.get("email", ""))
     course_name = html.escape(cfg["course_name"])
     assignment_title = html.escape(cfg["assignment_title"])
+    email_row = f"  <tr><td>Email</td><td>{email}</td></tr>\n" if email else ""
+    s5_net_overhead_ms = s5["cloud"]["rtt_mean_ms"] - s5["cloud"]["server_mean_ms"]
+    full_vs_fp32_ms = ext_c[2]["mean_ms"] - ext_c[0]["mean_ms"] if len(ext_c) >= 3 else 0.0
+    full_vs_dyn_ms = ext_c[2]["mean_ms"] - ext_c[1]["mean_ms"] if len(ext_c) >= 3 else 0.0
 
     # Compute R3 bandwidth numbers
     cams = 500
@@ -54,16 +59,21 @@ def build_html():
     os.makedirs(t2_dir, exist_ok=True)
     t2_blocks = []
     for item in cfg["task2_items"]:
-        img_rel = f"{t2_dir}/{item['filename']}".replace("\\", "/")
-        if os.path.exists(img_rel):
-            media_html = f'<img src="{img_rel}" alt="{html.escape(item["title"])}" class="shot" />'
-        else:
-            media_html = f"""
-            <div class="placeholder-box">
-              <div class="ph-title">Screenshot Placeholder — Figure {html.escape(item["id"])}</div>
-              <div class="ph-sub">Place your captured image at: <code>module1-lab/{html.escape(img_rel)}</code> and re-run <code>python generate_report.py</code></div>
-            </div>
-            """
+        img_files = [item["filename"]] + item.get("extra_filenames", [])
+        media_parts = []
+        for fn in img_files:
+            img_rel = f"{t2_dir}/{fn}".replace("\\", "/")
+            if os.path.exists(img_rel):
+                img_cls = "phone-shot" if "mobile_inference" in fn else "shot"
+                media_parts.append(f'<img src="{img_rel}" alt="{html.escape(item["title"])}" class="{img_cls}" />')
+            else:
+                media_parts.append(f"""
+                <div class="placeholder-box">
+                  <div class="ph-title">Screenshot Placeholder — Figure {html.escape(item["id"])}</div>
+                  <div class="ph-sub">Place your captured image at: <code>module1-lab/{html.escape(img_rel)}</code> and re-run <code>python generate_report.py</code></div>
+                </div>
+                """)
+        media_html = "\n".join(media_parts)
         t2_blocks.append(
             f"""
             <div class="figure-card avoid-break">
@@ -187,6 +197,16 @@ def build_html():
     border: 1px solid #cbd5e1;
     border-radius: 4px;
   }}
+  img.phone-shot {{
+    max-height: 480px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 6px auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }}
   img.term {{
     max-width: 96%;
     max-height: 360px;
@@ -243,7 +263,7 @@ def build_html():
 <table class="meta-table">
   <tr><td>Name</td><td>{student_name}</td></tr>
   <tr><td>BITS ID</td><td>{bits_id}</td></tr>
-  <tr><td>Course Name</td><td>{course_name}</td></tr>
+{email_row}  <tr><td>Course Name</td><td>{course_name}</td></tr>
   <tr><td>Lab Assignment</td><td>{assignment_title}</td></tr>
 </table>
 
@@ -271,7 +291,7 @@ def build_html():
 </ul>
 
 <div class="highlight-box">
-  <strong>Lower-Bound Note:</strong> Hosting FastAPI on loopback (<code>127.0.0.1:8000</code>) eliminates WAN routing, DNS lookup, TLS handshake, and cross-country propagation (typically 50–500 ms). The measured RTT overhead (~15.5–15.6 ms) is purely JSON serialization, HTTP framing, and local TCP loopback—making the observed edge speedup a strict lower bound relative to real cloud deployment.
+  <strong>Lower-Bound Note:</strong> Hosting FastAPI on loopback (<code>127.0.0.1:8000</code>) eliminates WAN routing, DNS lookup, TLS handshake, and cross-country propagation (typically 50–500 ms). The measured RTT overhead ({s5_net_overhead_ms:.3f} ms in Step 5; {s4["net_overhead_mean_ms"]:.3f} ms in Step 4) is purely JSON serialization, HTTP framing, and local TCP loopback—making the observed edge speedup a strict lower bound relative to real cloud deployment.
 </div>
 
 <h3>2. Execution Outputs &amp; Visualizations (Task 1)</h3>
@@ -470,7 +490,7 @@ def build_html():
   {ext_c_rows}
 </table>
 <p>
-  <strong>Threshold Analysis:</strong> Full INT8 compressed the model by <strong>{ext_c[0]["size_kb"]/ext_c[2]["size_kb"]:.2f}&times;</strong> vs. FP32 with <strong>0.00%</strong> accuracy drop (97.61% vs. 97.61%), and Dynamic INT8 achieved 97.64% (+0.03%). On desktop x86 CPU with XNNPACK, Full INT8 added tiny quantize/dequantize overhead (+0.002 ms), whereas on microcontrollers or Edge TPUs without floating-point units, Full INT8 enables integer-only execution. In safety/medical diagnostics, an accuracy drop &gt;0.5–1.0% (or any drop in recall for critical classes) would require Quantization-Aware Training (QAT) or keeping sensitive layers in FP16/FP32.
+  <strong>Threshold Analysis:</strong> Full INT8 compressed the model by <strong>{ext_c[0]["size_kb"]/ext_c[2]["size_kb"]:.2f}&times;</strong> vs. FP32 with <strong>0.00%</strong> accuracy drop (97.61% vs. 97.61%), and Dynamic INT8 achieved 97.64% (+0.03%). On desktop x86 CPU with XNNPACK, Full INT8 added tiny quantize/dequantize overhead ({full_vs_fp32_ms:+.3f} ms vs. FP32, {full_vs_dyn_ms:+.3f} ms vs. Dynamic INT8), whereas on microcontrollers or Edge TPUs without floating-point units, Full INT8 enables integer-only execution. In safety/medical diagnostics, an accuracy drop &gt;0.5–1.0% (or any drop in recall for critical classes) would require Quantization-Aware Training (QAT) or keeping sensitive layers in FP16/FP32.
 </p>
 
 <h3>Extension B — Concurrent Cloud Requests (<code>asyncio</code> + <code>httpx</code>)</h3>
@@ -498,9 +518,25 @@ def build_html():
 
 <h2>Task 2: Edge Impulse Activity — Magic Wand Gesture Recognition</h2>
 <p>
-  This activity applies the same Edge AI lifecycle (Data Acquisition &rarr; Feature Extraction &rarr; Neural Network Training &rarr; <code>.tflite</code> Export &amp; Netron Inspection &rarr; Cloud &amp; On-Device Mobile Inference) to 3-axis accelerometer gesture recognition across four classes:
-  <strong>Class 1: <code>idle</code></strong> (20 samples), <strong>Class 2: <code>up-down</code></strong> (20 samples), <strong>Class 3: <code>left-right</code></strong> (20 samples), and <strong>Class 4: <code>circle</code></strong> (20 samples) — 80 labeled time-series samples total.
+  This activity applies the same Edge AI lifecycle (Data Acquisition &rarr; Feature Extraction &rarr; Neural Network Training &rarr; <code>.tflite</code> Export &amp; Netron Inspection &rarr; Cloud &amp; On-Device Mobile Inference) to 3-axis accelerometer gesture recognition in Edge Impulse project <strong><code>MagicWand-Lab1</code></strong> (ID: <code>1197388</code>) across four classes:
+  <strong>Class 1: <code>idle</code></strong>, <strong>Class 2: <code>up-down</code></strong>, <strong>Class 3: <code>left-right</code></strong>, and <strong>Class 4: <code>circle</code></strong> — <strong>80 labeled time-series samples</strong> (13m 1s total at 62.5 Hz; 64 Training / 16 Test, 81%/19% split).
 </p>
+
+<table>
+  <tr><th>Parameter / Metric</th><th>Quantized (<code>int8</code>)</th><th>Unoptimized (<code>float32</code>)</th></tr>
+  <tr><td>Dataset Split (80 samples, 62.5 Hz)</td><td colspan="2">64 Training (10m 33s; 2,149 windows) &nbsp;/&nbsp; 16 Test (2m 28s; 610 windows)</td></tr>
+  <tr><td>Impulse Pipeline (<code>2,000 ms</code> / <code>200 ms</code> stride)</td><td colspan="2">Spectral Analysis (FFT 16, log spectrum, 39 features) &rarr; Dense(20) &rarr; Dense(10) &rarr; Softmax(4)</td></tr>
+  <tr><td>Validation Accuracy / Loss (30 epochs, lr=0.0005)</td><td><strong>99.3%</strong> / 0.02 (F1: 0.99)</td><td><strong>99.8%</strong> / 0.02 (F1: 1.00)</td></tr>
+  <tr><td>Cloud Model Testing Accuracy (16 samples / 610 windows)</td><td>Disabled in Studio dropdown</td><td><strong>100.00%</strong> (AUC 1.00, 0 misclassifications)</td></tr>
+  <tr><td>Exported <code>.tflite</code> Model File Size</td><td><strong>3,528 bytes</strong> (3.45 KB)</td><td><strong>6,196 bytes</strong> (6.05 KB)</td></tr>
+  <tr><td>EON Compiler Profile (Cortex-M4F 80 MHz)</td><td>1 ms, 1.4 KB RAM, 15.2 KB Flash</td><td>1 ms, 1.5 KB RAM, 14.8 KB Flash</td></tr>
+  <tr><td>DSP (Spectral Features) On-Device Profile</td><td colspan="2">13 ms processing time, 2 KB peak RAM</td></tr>
+  <tr><td>Input / Output Tensors (verified in Netron &amp; TFLite)</td><td><code>int8[1,39]</code> &rarr; <code>int8[1,4]</code></td><td><code>float32[1,39]</code> &rarr; <code>float32[1,4]</code></td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>Task 2 Observations:</strong> Using a <code>2,000 ms</code> sliding window with <code>200 ms</code> stride (instead of the initial <code>10,000 ms</code> window) handled the shorter 4s–7s samples cleanly and expanded 64 training recordings into 2,149 training windows, producing four clearly separated spectral clusters. Full <code>int8</code> quantization shrank the classifier by <strong>1.76&times;</strong> (6,196 B &rarr; 3,528 B) with only a 0.5% validation accuracy trade-off (99.8% &rarr; 99.3%) and 1 ms profiled inference latency. Finally, offline mobile deployment (<code>smartphone.edgeimpulse.com</code>, WebAssembly) accurately classified all four gestures with zero internet connectivity: <code>idle</code> (0.83), <code>circle</code> (0.99), <code>up-down</code> (0.78), and <code>left-right</code> (0.98).
+</div>
 
 {task2_html}
 
